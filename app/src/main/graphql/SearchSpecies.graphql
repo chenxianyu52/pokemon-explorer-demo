@@ -1,0 +1,31 @@
+query SearchSpecies($name: String!, $limit: Int!, $offset: Int!) {
+  pokemonspecies(
+    where: { name: { _ilike: $name } }
+    order_by: { id: asc }
+    limit: $limit
+    offset: $offset
+  ) {
+    id
+    name
+    capture_rate
+    pokemoncolor {
+      id
+      name
+    }
+    pokemons {
+      id
+      name
+      pokemonabilities {
+        id
+        ability {
+          name
+        }
+      }
+    }
+  }
+  pokemonspecies_aggregate(where: { name: { _ilike: $name } }) {
+    aggregate {
+      count
+    }
+  }
+}

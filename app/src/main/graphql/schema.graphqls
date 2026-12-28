@@ -1,0 +1,66 @@
+schema {
+  query: Query
+}
+
+type Query {
+  pokemonspecies(
+    where: pokemonspecies_bool_exp
+    order_by: [pokemonspecies_order_by!]
+    limit: Int
+    offset: Int
+  ): [pokemonspecies!]!
+  pokemonspecies_aggregate(where: pokemonspecies_bool_exp): pokemonspecies_aggregate!
+}
+
+type pokemonspecies {
+  id: Int!
+  name: String!
+  capture_rate: Int
+  pokemoncolor: pokemoncolor
+  pokemons: [pokemons!]!
+}
+
+type pokemoncolor {
+  id: Int!
+  name: String!
+}
+
+type pokemons {
+  id: Int!
+  name: String!
+  pokemonabilities: [pokemonabilities!]!
+}
+
+type pokemonabilities {
+  id: Int!
+  ability: ability
+}
+
+type ability {
+  name: String
+}
+
+type pokemonspecies_aggregate {
+  aggregate: pokemonspecies_aggregate_fields
+}
+
+type pokemonspecies_aggregate_fields {
+  count: Int!
+}
+
+input pokemonspecies_bool_exp {
+  name: String_comparison_exp
+}
+
+input String_comparison_exp {
+  _ilike: String
+}
+
+input pokemonspecies_order_by {
+  id: order_by
+}
+
+enum order_by {
+  asc
+  desc
+}
